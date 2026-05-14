@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shammah: Twenty Beautiful Years</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&family=Assistant:wght@200..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blush: #fdf2f2;
+      --rose-gold: #c68e97;
+      --rose-gold-dark: #b76e79;
+      --champagne: #faf5ef;
+      --sunset-glow: #ffaf96;
+      --deep-wine: #3d1c21;
+      --burgundy-active: #5d1d24;
+      --text-soft: #634a4d;
+      --glass: rgba(255, 255, 255, 0.4);
+      --glass-border: rgba(255, 255, 255, 0.6);
+      --plaque-bg: rgba(250, 245, 239, 0.85);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Assistant', sans-serif;
+      background-color: var(--champagne);
+      color: var(--deep-wine);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: hidden;
+      padding: 2rem 1rem;
+    }
+
+    /* Cinematic Background & Atmosphere */
+    .viewport-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -10;
+      background: radial-gradient(circle at top right, #fff8f0, var(--champagne));
+      overflow: hidden;
+    }
+
+    /* Sunrise Bloom Effect */
+    .sunrise-bloom {
+      position: fixed;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120vw;
+      height: 60vh;
+      background: radial-gradient(circle, rgba(255, 175, 150, 0.25) 0%, rgba(253, 242, 242, 0) 70%);
+      filter: blur(100px);
+      z-index: -8;
+      pointer-events: none;
+      animation: sunrisePulse 12s infinite alternate ease-in-out;
+    }
+
+    @keyframes sunrisePulse {
+      0% { opacity: 0.4; transform: translateX(-50%) scale(1); }
+      100% { opacity: 0.7; transform: translateX(-50%) scale(1.1); }
+    }
+
+    .ambient-sphere {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .sphere-1 {
+      width: 100vw;
+      height: 100vw;
+      background: var(--sunset-glow);
+      top: -30%;
+      right: -30%;
+      animation: float 30s infinite alternate ease-in-out;
+    }
+
+    .sphere-2 {
+      width: 80vw;
+      height: 80vw;
+      background: var(--rose-gold);
+      bottom: -20%;
+      left: -20%;
+      animation: float 22s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(5%, 5%) scale(1.05); }
+    }
+
+    /* Atmospheric Watermark */
+    .watermark-20 {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 65vw;
+      font-weight: 900;
+      color: var(--rose-gold-dark);
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+      line-height: 0.8;
+      mix-blend-mode: multiply;
+      filter: blur(2px);
+      animation: drift 40s infinite linear;
+    }
+
+    @keyframes drift {
+      0% { transform: translateX(-52%) rotate(-1deg); }
+      50% { transform: translateX(-48%) rotate(1deg); }
+      100% { transform: translateX(-52%) rotate(-1deg); }
+    }
+
+    /* Luxury Artifact Plaque */
+    .plaque {
+      width: 100%;
+      max-width: 550px;
+      background: var(--plaque-bg);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid var(--glass-border);
+      border-radius: 40px;
+      padding: 4rem 2.5rem;
+      box-shadow: 
+        0 40px 100px -30px rgba(74, 28, 34, 0.2),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start; /* Break Symmetry */
+      text-align: left; /* Editorial Alignment */
+      opacity: 0;
+      transform: translateY(40px);
+      animation: revealPlaque 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s;
+      overflow: hidden;
+    }
+
+    @keyframes revealPlaque {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Pinstripe Texture (Subtle) */
+    .plaque::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(198, 142, 151, 0.05) 1px, transparent 1px);
+      background-size: 100% 40px;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* Hero Typography Reveal System */
+    .hero-header {
+      margin-bottom: 5rem;
+      position: relative;
+      z-index: 10;
+      width: 100%;
+    }
+
+    .hero-pretitle {
+      font-size: 0.65rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--rose-gold-dark);
+      margin-bottom: 2rem;
+      font-weight: 600;
+      opacity: 0;
+      animation: cinematicArrival 1.5s forwards 0.8s, breathing 4s infinite ease-in-out;
+    }
+
+    @keyframes cinematicArrival {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 0.8; transform: translateY(0); }
+    }
+
+    @keyframes breathing {
+      0% { opacity: 0.6; }
+      50% { opacity: 0.9; }
+      100% { opacity: 0.6; }
+    }
+
+    .hero-title-container {
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 15vw, 6rem);
+      line-height: 1;
+      color: var(--deep-wine);
+      letter-spacing: -0.01em;
+      font-weight: 800;
+      transform: translateY(100%);
+      animation: revealUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 1s;
+    }
+
+    @keyframes revealUp {
+      to { transform: translateY(0); }
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--text-soft);
+      letter-spacing: 0.03em;
+      opacity: 0;
+      animation: cinematicArrival 1.5s forwards 1.4s;
+      margin-top: 0.5rem;
+    }
+
+    .metadata-signatures {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 3rem;
+      opacity: 0;
+      animation: fadeIn 2s forwards 1.8s;
+    }
+
+    .meta-signature {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .meta-signature::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--rose-gold);
+      opacity: 0.5;
+    }
+
+    .meta-signature span {
+      font-style: italic;
+      color: var(--rose-gold-dark);
+      font-weight: 700;
+      margin-left: 0.2rem;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Music Artifact Piece - Sculptural & Immersive */
+    .music-container {
+      width: 100%;
+      max-width: 460px;
+      align-self: center;
+      background: transparent;
+      margin: 3rem auto 5rem auto;
+      position: relative;
+      animation: fadeIn 1.8s forwards 1.8s;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 1200px;
+    }
+
+    .artifact-surface {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(165deg, rgba(255,255,255,0.9) 0%, rgba(250,245,239,0.7) 100%);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-radius: 44px;
+      padding: 4.5rem 2rem 3.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 
+        0 40px 100px -40px rgba(74, 28, 34, 0.2),
+        inset 0 0 0 1px rgba(183, 110, 121, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .artifact-surface::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: -20%;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .artifact-surface:hover {
+      transform: translateY(-8px) rotateX(3deg);
+      box-shadow: 0 50px 120px -30px rgba(74, 28, 34, 0.25);
+    }
+
+    .reactive-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(183, 110, 121, 0.2), transparent 70%);
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      pointer-events: none;
+      z-index: 1;
+      border-radius: inherit;
+    }
+
+    /* Waveform Stage - The Emotional Centerpiece */
+    .waveform-stage {
+      position: relative;
+      width: 100%;
+      height: 160px;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .visualizer-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      opacity: 0.18;
+      pointer-events: none;
+      filter: blur(0.5px);
+    }
+
+    /* Interaction Integrated as Energy Core */
+    .play-trigger {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .core-background {
+      position: absolute;
+      inset: 0;
+      background: var(--deep-wine);
+      border-radius: 50%;
+      box-shadow: 
+        0 20px 40px rgba(61, 28, 33, 0.4),
+        inset 0 4px 8px rgba(255, 255, 255, 0.2),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.3);
+      transition: all 0.6s ease;
+    }
+
+    .play-trigger:hover .core-background {
+      background: var(--burgundy-active);
+      transform: scale(1.05);
+      box-shadow: 0 25px 50px rgba(61, 28, 33, 0.5);
+    }
+
+    .energy-rings {
+      position: absolute;
+      inset: -30px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    .energy-ring {
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--rose-gold);
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    .playing .energy-rings { opacity: 1; }
+    
+    .playing .energy-ring-1 { animation: pulseRing 4s infinite 0s ease-out; }
+    .playing .energy-ring-2 { animation: pulseRing 4s infinite 1.3s ease-out; }
+    .playing .energy-ring-3 { animation: pulseRing 4s infinite 2.6s ease-out; }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.6); opacity: 0; }
+      20% { opacity: 0.4; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    .play-trigger svg {
+      width: 36px;
+      height: 36px;
+      fill: white;
+      position: relative;
+      z-index: 2;
+      transition: all 0.4s ease;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+
+    .v-bar {
+      width: 4px;
+      background: var(--rose-gold-dark);
+      border-radius: 20px;
+      height: 8px;
+      /* Ultra-smooth cinematic transition for organic flow */
+      transition: 
+        height 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+        opacity 0.4s ease, 
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: center;
+    }
+
+    .song-dedication {
+      text-align: center;
+      margin-bottom: 2rem;
+      z-index: 10;
+    }
+
+    .song-ornament {
+      font-size: 1.2rem;
+      color: var(--rose-gold-dark);
+      opacity: 0.4;
+      margin-bottom: 0.5rem;
+      display: block;
+      letter-spacing: 0.5rem;
+    }
+
+    .song-dedication h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--deep-wine);
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .song-dedication p {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      opacity: 0.6;
+      font-weight: 700;
+    }
+
+    .progress-stage {
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      z-index: 10;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(183, 110, 121, 0.08);
+      position: relative;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: height 0.3s ease;
+    }
+
+    .progress-track:hover { height: 5px; }
+
+    .progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--rose-gold), var(--rose-gold-dark));
+      width: 0%;
+      border-radius: inherit;
+      transition: width 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 15px rgba(183, 110, 121, 0.4);
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      background: white;
+      border: 2px solid var(--rose-gold-dark);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(183, 110, 121, 0.6);
+      transition: transform 0.3s ease;
+    }
+
+    .progress-track:hover .progress-fill::after {
+      transform: translateY(-50%) scale(1.2);
+    }
+
+    .time-stamps {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.6rem;
+      color: var(--text-soft);
+      opacity: 0.5;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    /* QR Memory Seal - Luxury Discovery Artifact */
+    .qr-seal-wrapper {
+      width: 100%;
+      max-width: 440px;
+      margin: 4rem auto;
+      padding: 0 1.5rem;
+      animation: fadeIn 2s forwards 2.5s;
+      opacity: 0;
+    }
+
+    .qr-seal-plate {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(250, 245, 239, 0.3));
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-radius: 36px;
+      padding: 2.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      box-shadow: 
+        0 30px 80px -30px rgba(74, 28, 34, 0.15),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .qr-seal-plate::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(255, 175, 150, 0.15), transparent 60%);
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .qr-seal-plate:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 40px 90px -20px rgba(74, 28, 34, 0.2);
+      border-color: rgba(183, 110, 121, 0.3);
+    }
+
+    .qr-seal-plate:hover::before {
+      opacity: 1;
+    }
+
+    .qr-seal-visual {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      background: white;
+      border-radius: 28px;
+      padding: 15px;
+      box-shadow: 
+        0 8px 30px rgba(74, 28, 34, 0.08),
+        inset 0 0 0 1.5px rgba(183, 110, 121, 0.1);
+      flex-shrink: 0;
+      transition: transform 0.8s ease;
+      z-index: 2;
+    }
+
+    .qr-seal-plate:hover .qr-seal-visual {
+      transform: rotate(-2deg) scale(1.05);
+    }
+
+    .qr-seal-visual::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border: 1px solid rgba(183, 110, 121, 0.12);
+      border-radius: 38px;
+      opacity: 0.4;
+      transition: all 1s ease;
+    }
+
+    .qr-seal-plate:hover .qr-seal-visual::before {
+      inset: -15px;
+      opacity: 0.8;
+      border-color: var(--rose-gold);
+    }
+
+    .qr-seal-visual img {
+      width: 100%;
+      height: 100%;
+      mix-blend-mode: multiply;
+      opacity: 0.9;
+      filter: sepia(0.2) contrast(1.1);
+    }
+
+    /* Secret Heart Center Detail */
+    .qr-heart-detail {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      z-index: 5;
+    }
+
+    .qr-heart-detail svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--rose-gold-dark);
+      animation: heartbeat 2s infinite ease-in-out;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .qr-seal-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      z-index: 2;
+    }
+
+    .qr-seal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--deep-wine);
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .qr-seal-desc {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      opacity: 0.7;
+      font-weight: 700;
+      line-height: 1.7;
+      max-width: 200px;
+    }
+
+    .qr-ornament {
+      margin-top: 1.2rem;
+      font-size: 1.1rem;
+      opacity: 0.25;
+      color: var(--rose-gold-dark);
+      transition: all 0.8s ease;
+    }
+
+    .qr-seal-plate:hover .qr-ornament {
+      opacity: 0.6;
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    /* Musical Dust/Particles (Local) */
+    .player-dust {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .dust-particle {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .playing .dust-particle {
+      animation: dustFloat var(--dur) linear infinite;
+    }
+
+    @keyframes dustFloat {
+      0% { transform: translate(0, 0) scale(0); opacity: 0; }
+      20% { opacity: 0.3; }
+      80% { opacity: 0.3; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 0; }
+    }
+
+    /* Smart Cinematic Lyrics - Luxury Manuscript Surface */
+    .lyrics-cinematic-container {
+      width: 100%;
+      height: 460px;
+      position: relative;
+      overflow-y: auto; /* Enable Premium Momentum Scrolling */
+      margin-top: 2.5rem;
+      background: #fdfaf5; /* Solid Warm Champagne Manuscript */
+      border-radius: 32px;
+      border: 1.5px solid rgba(183, 110, 121, 0.4);
+      box-shadow: 
+        inset 0 10px 30px rgba(74, 28, 34, 0.03),
+        0 40px 100px -20px rgba(74, 28, 34, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      grid-column: 1 / -1;
+      animation: fadeIn 2.2s forwards 2.2s;
+      opacity: 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .lyrics-cinematic-container::-webkit-scrollbar { display: none; }
+
+    .lyrics-viewport {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6rem;
+      padding: 22rem 0; /* Huge space for cinematic flow */
+    }
+
+    .lyrics-helper {
+      position: absolute;
+      top: 1.5rem;
+      width: 100%;
+      text-align: center;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--rose-gold-dark);
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 10;
+      transition: opacity 0.8s ease;
+    }
+
+    .lyric-block {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      line-height: 1.7;
+      color: var(--deep-wine);
+      opacity: 0.55; /* Distant Block Visibility */
+      transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+      text-align: center;
+      max-width: 85%;
+      font-style: italic;
+      transform: scale(0.95);
+      white-space: pre-wrap;
+      cursor: pointer;
+      user-select: none;
+      padding: 1.5rem;
+      border-radius: 20px;
+      filter: none !important; /* Premium Crisp Focus */
+    }
+
+    .lyric-block:hover {
+      opacity: 0.9;
+      background: rgba(183, 110, 121, 0.05);
+    }
+
+    .lyric-block.active {
+      opacity: 1 !important; /* Primary Focus 100% */
+      transform: scale(1.08);
+      color: var(--burgundy-active);
+      font-weight: 800;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .lyric-block.nearby {
+      opacity: 0.8; /* Secondary Focus 80% */
+      transform: scale(1);
+    }
+
+    /* Footer Signature */
+    .signature {
+      margin-top: 3rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    .signature-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.75rem;
+      color: var(--rose-gold-dark);
+      letter-spacing: 0.05em;
+      opacity: 0.6;
+      margin-bottom: 0.5rem;
+    }
+
+    .signature-seal {
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      color: var(--deep-wine);
+      opacity: 0.4;
+      text-transform: uppercase;
+    }
+
+    /* Desktop Adjustments */
+    @media (min-width: 1024px) {
+      body {
+        justify-content: center;
+        padding: 0;
+      }
+      .plaque {
+        max-width: 900px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0rem 4rem;
+        text-align: left;
+        align-items: start;
+        padding: 5rem;
+      }
+      .hero-header {
+        text-align: left;
+        margin-bottom: 2rem;
+        grid-column: 1 / -1;
+      }
+      .music-column {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+      }
+      .details-column {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+      }
+      .lyrics-cinematic-container {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Luxury Shimmer Effect - Soft & Premium */
+    .shimmer {
+      position: absolute;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0) 45%,
+        rgba(255, 255, 255, 0.08) 50%,
+        rgba(255, 255, 255, 0) 55%,
+        transparent 100%
+      );
+      transform: rotate(25deg);
+      animation: shimmerMove 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes shimmerMove {
+      0% { transform: translate(-30%, -30%) rotate(25deg); opacity: 0; }
+      15% { opacity: 0.8; }
+      85% { opacity: 0.8; }
+      100% { transform: translate(30%, 30%) rotate(25deg); opacity: 0; }
+    }
+
+    /* Living Core Glows */
+    .play-trigger::after {
+      content: '';
+      position: absolute;
+      inset: -15px;
+      background: radial-gradient(circle, rgba(183, 110, 121, 0.4) 0%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .playing .play-trigger::after {
+      opacity: 1;
+      animation: sunriseBloom 6s infinite alternate ease-in-out;
+    }
+
+    @keyframes sunriseBloom {
+      0% { transform: scale(1); opacity: 0.3; }
+      100% { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    /* Typography Atmosphere */
+    .song-dedication h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--deep-wine);
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+      transition: text-shadow 2s ease;
+    }
+
+    .playing .song-dedication h3 {
+      animation: textBreathe 4s infinite alternate ease-in-out;
+    }
+
+    @keyframes textBreathe {
+      0% { text-shadow: 0 0 0px transparent; opacity: 0.9; }
+      100% { text-shadow: 0 0 15px rgba(183, 110, 121, 0.15); opacity: 1; }
+    }
+
+    /* Surface Depth Motion */
+    .surface-glass-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+      background-size: 200% 200%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    .playing .surface-glass-shimmer {
+      opacity: 1;
+      animation: glassDrift 10s linear infinite;
+    }
+
+    @keyframes glassDrift {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 200%; }
+    }
+
+    .particle {
+      position: fixed;
+      background: white;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.4;
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(110vh) rotate(0deg); }
+      to { transform: translateY(-10vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-bg">
+    <div class="sunrise-bloom"></div>
+    <div class="ambient-sphere sphere-1"></div>
+    <div class="ambient-sphere sphere-2"></div>
+  </div>
+  
+  <article class="plaque">
+    <div class="watermark-20">20</div>
+    <div class="shimmer"></div>
+
+    <header class="hero-header">
+      <p class="hero-pretitle">Twenty Beautiful Years</p>
+      <div class="hero-title-container">
+        <h1 class="hero-title">Shammah</h1>
+      </div>
+      <p class="hero-subtitle">Nyashadzashe Ngadziore</p>
+      
+      <div class="metadata-signatures">
+        <div class="meta-signature">May 15, <span>2026</span></div>
+        <div class="meta-signature">A memory from <span>Truth Johnson</span></div>
+      </div>
+    </header>
+
+    <div class="music-column">
+      <div class="music-container" id="playerApp">
+        <div class="artifact-surface">
+          <div class="reactive-glow" id="reactiveGlow"></div>
+          <div class="surface-glass-shimmer"></div>
+          <div class="player-dust" id="playerDust"></div>
+          
+          <div class="waveform-stage">
+            <div class="visualizer-overlay" id="visualizer">
+              <!-- Bars generated by JS -->
+            </div>
+            <button class="play-trigger" id="playBtn" aria-label="Activate Memory Activation">
+              <div class="core-background"></div>
+              <div class="energy-rings">
+                <div class="energy-ring energy-ring-1"></div>
+                <div class="energy-ring energy-ring-2"></div>
+                <div class="energy-ring energy-ring-3"></div>
+              </div>
+              <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+          </div>
+
+          <div class="song-dedication">
+            <span class="song-ornament">~ • ~</span>
+            <h3>Twenty Years of Shammah</h3>
+            <p>A Soulful Song of Memory</p>
+          </div>
+
+          <div class="progress-stage">
+            <div class="progress-track" id="progressBar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="time-stamps">
+              <span id="currentTime">00:00</span>
+              <span id="duration">04:32</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-column">
+      <div class="qr-seal-wrapper">
+        <div class="qr-seal-plate">
+          <div class="qr-seal-visual">
+            <div class="qr-heart-detail">
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <!-- scannable-safe burgundy QR color -->
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://pub-e81a254724df4bfaa01f780b72af68c4.r2.dev/warstreetmemories/BirthdayShammaSong/cutFile_Twenty%20Years%20of%20Shammah.mp3&color=4a1c22&bgcolor=ffffff" alt="Memory Access Key">
+          </div>
+          <div class="qr-seal-content">
+            <h4 class="qr-seal-title">Preserve this memory</h4>
+            <p class="qr-seal-desc">Scan to listen and keep this dedication forever.</p>
+            <div class="qr-ornament">❦</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="width: 100%; text-align: center; font-size: 0.65rem; opacity: 0.4; font-style: italic; margin-bottom: 2rem; letter-spacing: 0.05em;">
+        Digital Memory Artifact Series No. 20
+      </div>
+    </div>
+
+    <section class="lyrics-cinematic-container" id="lyricsContainer">
+      <div class="lyrics-helper" id="lyricsHelper">Touch to explore lyrics</div>
+      <div class="lyrics-viewport" id="lyricsViewport">
+        <!-- Blocks injected by JS -->
+      </div>
+    </section>
+  </article>
+
+  <footer class="signature">
+    <p class="signature-text">Powered by WarStreet Experience Model</p>
+    <p class="signature-seal">Digital Memory Artifact Series &copy; 2026</p>
+  </footer>
+
+  <audio id="audio" src="https://pub-e81a254724df4bfaa01f780b72af68c4.r2.dev/warstreetmemories/BirthdayShammaSong/cutFile_Twenty%20Years%20of%20Shammah.mp3" preload="auto"></audio>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const playerApp = document.getElementById('playerApp');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const progressFill = document.getElementById('progressFill');
+    const progressBar = document.getElementById('progressBar');
+    const visualizer = document.getElementById('visualizer');
+    const reactiveGlow = document.getElementById('reactiveGlow');
+    const lyricsViewport = document.getElementById('lyricsViewport');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationEl = document.getElementById('duration');
+    const playerDust = document.getElementById('playerDust');
+
+    // Generate Player Dust
+    for(let i=0; i<15; i++) {
+        const d = document.createElement('div');
+        d.className = 'dust-particle';
+        const size = Math.random() * 2 + 1;
+        d.style.width = size + 'px';
+        d.style.height = size + 'px';
+        d.style.left = Math.random() * 100 + '%';
+        d.style.top = Math.random() * 100 + '%';
+        d.style.setProperty('--tx', (Math.random() - 0.5) * 100 + 'px');
+        d.style.setProperty('--ty', (Math.random() - 0.5) * 100 + 'px');
+        d.style.setProperty('--dur', (Math.random() * 5 + 5) + 's');
+        d.style.animationDelay = (Math.random() * 5) + 's';
+        playerDust.appendChild(d);
+    }
+
+    // Generate Visualizer Bars
+    const barCount = 48;
+    const bars = [];
+    for (let i = 0; i < barCount; i++) {
+      const b = document.createElement('div');
+      b.className = 'v-bar';
+      visualizer.appendChild(b);
+      bars.push(b);
+    }
+
+    const lyricsData = [
+      { time: 0, text: "[INTRO]\n“Happy birthday, Shammah Nyashadzashe…”\n“This is from Truth Johnson…”" },
+      { time: 14, text: "“May 15… celebrating twenty beautiful years…”" },
+      { time: 28, text: "SHAMMAH\nYou shine different\n\nTwenty years\nAnd your heart still gold" },
+      { time: 46, text: "SHAMMAH\nKeep rising higher\n\nBeautiful soul\nBeautiful soul" },
+      { time: 62, text: "Every smile tells a story\nEvery step carries grace" },
+      { time: 76, text: "You bring warmth to the people\nLight to every place" },
+      { time: 90, text: "[BREAK]\nMmmm hey... Shammah\n\nHeeeey hey... Twenty years" },
+      { time: 104, text: "SHAMMAH\nYou shine different\n\nTwenty years\nAnd your heart still gold" },
+      { time: 120, text: "SHAMMAH\nKeep rising higher\n\nBeautiful soul\nBeautiful soul" },
+      { time: 136, text: "[OUTRO]\n“Happy birthday Shammah…”" }
+    ];
+
+    // Initialize Lyrics
+    lyricsData.forEach((block, index) => {
+      const div = document.createElement('div');
+      div.className = 'lyric-block future';
+      div.innerText = block.text;
+      div.id = `lyric-${index}`;
+      
+      // Manual Reading / Focus Navigation
+      div.addEventListener('click', () => {
+        updateVisualHierarchy(index);
+        centerActiveBlock(index);
+        startInteraction(); // Also pause auto-flow
+      });
+      
+      lyricsViewport.appendChild(div);
+    });
+
+    let currentLyricIndex = -1;
+    let isUserInteracting = false;
+    let interactionTimeout = null;
+    const lyricsContainer = document.getElementById('lyricsContainer');
+    const lyricsHelper = document.getElementById('lyricsHelper');
+
+    // Interaction Control
+    const startInteraction = () => {
+      isUserInteracting = true;
+      lyricsHelper.style.opacity = '0';
+      clearTimeout(interactionTimeout);
+      interactionTimeout = setTimeout(() => {
+        isUserInteracting = false;
+        
+        // Resume poetic auto-flow immediately based on current audio time
+        updateLyrics(audio.currentTime);
+      }, 4500); // 4.5s of stillness to resume cinematic drift
+    };
+
+    lyricsContainer.addEventListener('touchstart', startInteraction, { passive: true });
+    lyricsContainer.addEventListener('mousedown', startInteraction);
+    lyricsContainer.addEventListener('wheel', startInteraction, { passive: true });
+
+    // Handle manual scroll to update active block based on center position
+    lyricsContainer.addEventListener('scroll', () => {
+      if (isUserInteracting) {
+        const containerCenter = lyricsContainer.scrollTop + (lyricsContainer.offsetHeight / 2);
+        const blocks = document.querySelectorAll('.lyric-block');
+        let minDistance = Infinity;
+        let closestIndex = -1;
+
+        blocks.forEach((block, i) => {
+          const blockCenter = block.offsetTop + (block.offsetHeight / 2);
+          const distance = Math.abs(containerCenter - blockCenter);
+          if (distance < minDistance) {
+            minDistance = distance;
+            closestIndex = i;
+          }
+        });
+
+        if (closestIndex !== -1 && closestIndex !== currentLyricIndex) {
+          updateVisualHierarchy(closestIndex);
+        }
+      }
+    });
+
+    function updateVisualHierarchy(index) {
+      currentLyricIndex = index;
+      const blocks = document.querySelectorAll('.lyric-block');
+      blocks.forEach((block, i) => {
+        block.classList.remove('active', 'nearby');
+        if (i === index) {
+          block.classList.add('active');
+        } else if (Math.abs(i - index) === 1) {
+          block.classList.add('nearby');
+        }
+      });
+    }
+
+    function updateLyrics(currentTime) {
+      if (!isUserInteracting) {
+        let audioIndex = lyricsData.findIndex((block, i) => {
+          const nextBlock = lyricsData[i + 1];
+          return currentTime >= block.time && (!nextBlock || currentTime < nextBlock.time);
+        });
+
+        // Intelligence: Only auto-advance if the song catches up or moves past the current manual focus
+        if (audioIndex !== -1 && audioIndex > currentLyricIndex) {
+          updateVisualHierarchy(audioIndex);
+          centerActiveBlock(audioIndex);
+        } else if (currentLyricIndex !== -1) {
+          // Keep current manual focus centered if song hasn't passed it yet
+          centerActiveBlock(currentLyricIndex);
+        }
+      }
+    }
+
+    function centerActiveBlock(index) {
+      const activeBlock = document.getElementById(`lyric-${index}`);
+      if (!activeBlock) return;
+      
+      const offset = activeBlock.offsetTop;
+      const blockHeight = activeBlock.offsetHeight;
+      const containerHeight = lyricsContainer.offsetHeight;
+      
+      // Target scroll position to put block in center of card
+      const targetScroll = offset - (containerHeight / 2) + (blockHeight / 2);
+      
+      lyricsContainer.scrollTo({
+        top: targetScroll,
+        behavior: 'smooth'
+      });
+    }
+
+    let isPlaying = false;
+    let animationId = null;
+
+    function togglePlay() {
+      if (audio.paused) {
+        audio.play().catch(console.error);
+        isPlaying = true;
+        playerApp.classList.add('playing');
+        playIcon.style.display = 'none';
+        pauseIcon.style.display = 'block';
+        reactiveGlow.style.opacity = '1';
+        animateVisualizer();
+      } else {
+        audio.pause();
+        isPlaying = false;
+        playerApp.classList.remove('playing');
+        playIcon.style.display = 'block';
+        pauseIcon.style.display = 'none';
+        reactiveGlow.style.opacity = '0';
+        if (animationId) cancelAnimationFrame(animationId);
+      }
+    }
+
+    playBtn.addEventListener('click', togglePlay);
+
+    function formatTime(secs) {
+      if (isNaN(secs)) return '00:00';
+      const m = Math.floor(secs / 60);
+      const s = Math.floor(secs % 60);
+      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      durationEl.innerText = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      const p = (audio.currentTime / audio.duration) * 100;
+      progressFill.style.width = p + '%';
+      currentTimeEl.innerText = formatTime(audio.currentTime);
+      updateLyrics(audio.currentTime);
+    });
+
+    progressBar.addEventListener('click', (e) => {
+      const rect = progressBar.getBoundingClientRect();
+      const pos = (e.clientX - rect.left) / rect.width;
+      audio.currentTime = pos * audio.duration;
+    });
+
+    function animateVisualizer() {
+      if (!isPlaying) return;
+      
+      const t = Date.now() / 1000;
+      
+      bars.forEach((bar, i) => {
+        // "Soulful Waveform" - Multi-layered organic motion
+        // Combining overlapping sine waves for a rich, non-repetitive flow
+        const slowWave = Math.sin(t * 0.7 + i * 0.15) * 25;
+        const midWave = Math.sin(t * 2.1 + i * 0.4) * 12;
+        const fastWave = Math.sin(t * 5.2 + i * 0.9) * 6;
+        
+        // A gentle "breathing" cycle for the entire group to give it "life"
+        const breathing = Math.sin(t * 0.5) * 8;
+        
+        const h = Math.max(15, 50 + slowWave + midWave + fastWave + breathing);
+        
+        bar.style.height = h + '%';
+        
+        // Emotional opacity: higher energy peaks are brighter and more vibrant
+        const energyOpacity = (h / 100) * 0.8 + 0.1;
+        bar.style.opacity = energyOpacity;
+        
+        // Fluid cinematic drift - floating vertically with an organic offset
+        const floatDrift = Math.sin(t * 0.35 + i * 0.2) * 5;
+        bar.style.transform = `translateY(${floatDrift}px)`;
+      });
+
+      // Atmospheric Glow Reaction - Responsive Emotional Pulse
+      const glowPulse = 0.6 + (Math.sin(t * 0.85) * 0.3);
+      reactiveGlow.style.opacity = glowPulse;
+
+      animationId = requestAnimationFrame(animateVisualizer);
+    }
+
+    function toggleLyrics() {
+      // Functional toggle removed in favor of cinematic reveal
+    }
+
+    function createParticles() {
+      const colors = ['#ffffff', '#fdf2f2', '#ffaf96'];
+      for (let i = 0; i < 35; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 3 + 1;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.opacity = Math.random() * 0.4 + 0.1;
+        p.style.animationDuration = (Math.random() * 10 + 15) + 's';
+        p.style.animationDelay = (Math.random() * 15) + 's';
+        document.body.appendChild(p);
+      }
+    }
+    createParticles();
+  </script>
+</body>
+</html>
